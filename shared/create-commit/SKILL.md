@@ -1,6 +1,6 @@
 ---
 name: create-commit
-description: "Use when the user asks to commit current changes."
+description: "Use when creating authorized Git commits."
 ---
 
 # Create Commit
