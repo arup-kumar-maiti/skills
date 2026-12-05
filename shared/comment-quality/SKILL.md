@@ -24,5 +24,6 @@ Tooling decides the required documentation shape. This skill adds the minimum us
 10. When tooling requires documentation, write the smallest useful compliant form.
 11. Add documentation sections only when required or when they communicate non-obvious behavior, side effects, failures, or contracts.
 12. Prefer clear code normally, but do not refactor solely to eliminate a comment.
-13. Modify only comments added or changed in the current task, or comments directly affected by its implementation. Report unrelated pre-existing comments instead of modifying them unless the user asks for a broader cleanup.
-14. Let the normal repository validation workflow verify comment changes. Do not add, remove, weaken, or replace formatting, linting, or documentation rules.
+13. For review-only, audit, and report-only requests, report findings without modifying files.
+14. Modify only comments added or changed in the current task, or comments directly affected by its implementation. Report unrelated pre-existing comments instead of modifying them unless the user asks for a broader cleanup.
+15. Let the normal repository validation workflow verify comment changes. Do not add, remove, weaken, or replace formatting, linting, or documentation rules.

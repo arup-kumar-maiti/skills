@@ -2,7 +2,7 @@
 
 ## Summary
 
-<!-- What changed and why? Keep it concise. -->
+<!-- Briefly explain what changed and why using concise bullet points. -->
 
 ## Risk and Rollback
 
