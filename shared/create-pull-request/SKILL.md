@@ -7,6 +7,8 @@ description: "Use when creating or opening a pull request. Builds it from the cu
 
 Use the repository's template when it exists. Otherwise, use [this skill's fallback template](assets/pull_request_template.md) so every PR follows the same minimum standard.
 
+Before publishing a branch or creating a pull request, read and follow the shared [repository lifecycle](../.policies/repository-lifecycle.md). If it is unavailable, stop and direct the user to the [installation instructions](https://github.com/arup-kumar-maiti/skills#install).
+
 1. Inspect the current branch, intended base branch, included commits, and committed PR diff (`<base>...HEAD`). Infer the base branch when clear; otherwise, ask. If that committed diff is empty, explain that there is no PR to create and stop.
 2. Inspect the worktree. Do not include or push uncommitted changes implicitly.
 3. Detect the remote hosting platform. Use its current documented template convention to find the repository template. If more than one exists, ask which to use. If none exists, use [the fallback template](assets/pull_request_template.md). Do not modify the repository merely to install a template.
