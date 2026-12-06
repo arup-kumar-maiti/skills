@@ -81,7 +81,7 @@ pre-commit run --hook-stage manual --from-ref <base-sha> --to-ref <head-sha>
 
 1. Ensure `pre-commit` and `cog` are available, then run `pre-commit validate-config`.
 2. Create temporary files outside the repository containing one valid and one intentionally invalid Conventional Commit message. Run `cog verify --file` against each; the valid result must succeed and the invalid result must fail. Remove both files afterward.
-3. Run non-mutating manual-stage formatter and linter hooks on relevant first-party files created or modified by setup. Do not run writing hooks against the existing index during setup.
+3. Run non-mutating manual-stage formatter and linter hooks on relevant first-party files created or modified by setup and on relevant staged file paths. These checks inspect working-tree contents, which may differ from the staged versions. Do not run writing hooks against the existing index during setup.
 4. Never create a test commit or auto-stage files. Report that end-to-end commit-hook verification is pending the next normal commit.
 5. Do not weaken rules to hide existing failures.
 6. Report each selected local check blocked by an unavailable optional machine-level runtime. Do not install that runtime or request confirmation.
