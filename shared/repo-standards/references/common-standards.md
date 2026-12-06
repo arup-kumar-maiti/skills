@@ -6,8 +6,8 @@ Apply these after language and tool selection is confirmed.
 
 1. Create managed formatter/linter configuration only at documented, comment-capable locations. Do not use a strict JSON file or package manifest as a managed configuration.
 2. Mark every formatter/linter configuration and pull-request workflow created by this skill with `Managed by repo-standards`, using the file format's comment syntax.
-3. On a later run, regenerate a marked file from the complete selected suite. Before replacing or removing one, check for pre-existing staged, unstaged, or untracked changes. If they would be overwritten or removed, preserve them and ask before proceeding.
-4. Add needed configuration and remove obsolete managed hooks and workflow steps. Before removing an obsolete managed dependency, check for other consumers and preserve it if still used.
+3. On a later run, regenerate a marked file from the complete selected suite.
+4. Add needed configuration and remove obsolete managed hooks, dependencies, and workflow steps.
 5. If a marked file's rendered content is unchanged, do not modify it.
 6. When generated configuration fails a selected formatter or linter, first change that configuration to satisfy the baseline.
 7. If documented syntax or tool compatibility makes that impossible, use the narrowest file- and rule-specific exception and explain it beside the exception.
@@ -32,8 +32,8 @@ Apply these after language and tool selection is confirmed.
 5. Do not use `language: system` for formatter or linter hooks.
 6. Let each hook's `types`, `types_or`, or `files` selector limit it to its matching selected files.
 7. Use `.gitignore` as a discovery signal, not hook configuration.
-8. Use the separately inspected excluded paths and standard mechanically generated, vendored, dependency, build-output, cache, virtual-environment, and lockfile patterns to set a global `exclude`. Do not exclude authored first-party files.
-9. Use each selected formatter for the file types assigned to it by tool selection.
+8. Set a global `exclude` for generated, vendored, dependency, build-output paths, and lockfiles from the candidate file list without excluding first-party files.
+9. Reuse one formatter tool for every selected file type it supports.
 10. For every selected formatter, add one writing hook with `stages: [pre-commit]`.
 11. For every selected formatter, add one matching non-mutating check hook with `stages: [manual]`.
 12. For every selected linter, add one non-mutating hook with `stages: [pre-commit, manual]`.
@@ -64,24 +64,22 @@ Apply these after language and tool selection is confirmed.
 7. On later reconciliations, retain every managed GitHub Action major version. Upgrade one only when the user explicitly requests a tooling update.
 8. For GitHub Actions, configure `cocogitto/cocogitto-action` with `command: check` and `args: <base-sha>..<head-sha>`.
 9. On every CI platform, provision Python and every selected runtime that pre-commit cannot bootstrap, using repository-declared versions, then install `pre-commit`.
-10. For GitHub Actions, run on `pull_request` activity types `opened`, `reopened`, `synchronize`, and `edited` so retargeted pull requests are checked.
-11. For GitHub Actions, check out the head SHA with full history.
-12. For another CI platform, use its equivalent pull-request base and head SHAs with a checkout containing both revisions.
-13. Check Conventional Commits only in the pull request's `<base-sha>..<head-sha>` range; do not validate older history.
-14. Run:
+10. For GitHub Actions, run on `pull_request` activity types `opened`, `reopened`, and `synchronize`; check out the head SHA with full history.
+11. For another CI platform, use its equivalent pull-request base and head SHAs with a checkout containing both revisions.
+12. Check Conventional Commits only in the pull request's `<base-sha>..<head-sha>` range; do not validate older history.
+13. Run:
 
 ```sh
 pre-commit run --hook-stage manual --from-ref <base-sha> --to-ref <head-sha>
 ```
 
-15. Do not add a full-program type check such as `tsc --noEmit`.
-16. Report that checks cover the base and head revisions from the triggering event. To ensure checks cover the latest base before merging, recommend requiring passing checks on branches up to date with the base, or an equivalent provider mechanism. Do not change branch protection without explicit authorization.
+14. Do not add a full-program type check such as `tsc --noEmit`.
 
 ## Verification
 
 1. Ensure `pre-commit` and `cog` are available, then run `pre-commit validate-config`.
 2. Create temporary files outside the repository containing one valid and one intentionally invalid Conventional Commit message. Run `cog verify --file` against each; the valid result must succeed and the invalid result must fail. Remove both files afterward.
-3. Run non-mutating manual-stage formatter and linter hooks on relevant first-party files created or modified by setup and on relevant staged file paths. These checks inspect working-tree contents, which may differ from the staged versions. Do not run writing hooks against the existing index during setup.
-4. Never create a test commit or auto-stage files. Report that end-to-end commit-hook verification is pending the next normal commit.
+3. If a relevant first-party file is already staged, run `pre-commit run --hook-stage pre-commit`.
+4. Never create a test commit or auto-stage files. If no suitable staged file exists, report that end-to-end hook verification is pending the next normal commit.
 5. Do not weaken rules to hide existing failures.
 6. Report each selected local check blocked by an unavailable optional machine-level runtime. Do not install that runtime or request confirmation.
