@@ -24,4 +24,4 @@ Before each commit, read and follow the shared [repository lifecycle](../.polici
 13. Verify that the index contains exactly that commit's paths. If it does not, report the difference and stop.
 14. Run `cog commit <type> [-B] "<summary>" [scope]`, using `-B` only for an intentional breaking change and omitting `[scope]` when unused. Cocogitto constructs and validates each title. Let existing hooks run.
 15. If staging, Cocogitto, or a hook fails or changes files, report the failure or changed paths, then stop without retrying or altering the working tree automatically.
-16. After a successful initial baseline commit, move to a working branch before staging another commit, or stop and report the blocker.
+16. After a successful initial baseline commit, if another commit is authorized, move to a working branch before staging it, or stop and report the blocker.
