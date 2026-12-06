@@ -7,6 +7,8 @@ description: "Use when creating authorized Git commits."
 
 Create one or more Conventional Commits from the current Git changes.
 
+Before committing, read and follow the repository lifecycle guidance in `repo-standards`. If it is unavailable, report that the branch requirements could not be verified and stop.
+
 1. Resolve the Git worktree root and verify that `cog` is available. If either is absent, report the requirement and stop. Do not create a commit.
 2. Read `<worktree-root>/cog.toml` when it exists.
 3. Start with Cocogitto's standard types, then add or override configured `commit_types`; only an empty configuration disables a standard type. Treat a declared `scopes` list as exhaustive. Without a configuration, use the standard types and an optional scope.
