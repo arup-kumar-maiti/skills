@@ -7,6 +7,8 @@ description: "Use when creating authorized Git commits."
 
 Create one or more Conventional Commits from the current Git changes.
 
+Before each commit, read and follow the shared [repository lifecycle](../.policies/repository-lifecycle.md). If it is unavailable, stop and direct the user to the [installation instructions](https://github.com/arup-kumar-maiti/skills#install).
+
 1. Resolve the Git worktree root and verify that `cog` is available. If either is absent, report the requirement and stop. Do not create a commit.
 2. Read `<worktree-root>/cog.toml` when it exists.
 3. Start with Cocogitto's standard types, then add or override configured `commit_types`; only an empty configuration disables a standard type. Treat a declared `scopes` list as exhaustive. Without a configuration, use the standard types and an optional scope.
@@ -22,3 +24,4 @@ Create one or more Conventional Commits from the current Git changes.
 13. Verify that the index contains exactly that commit's paths. If it does not, report the difference and stop.
 14. Run `cog commit <type> [-B] "<summary>" [scope]`, using `-B` only for an intentional breaking change and omitting `[scope]` when unused. Cocogitto constructs and validates each title. Let existing hooks run.
 15. If staging, Cocogitto, or a hook fails or changes files, report the failure or changed paths, then stop without retrying or altering the working tree automatically.
+16. After a successful initial baseline commit, if another commit is authorized, move to a working branch before staging it, or stop and report the blocker.
