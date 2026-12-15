@@ -7,24 +7,24 @@ Reusable skills for Claude Code, Codex, and Cursor.
 Paste this into Claude Code, Codex, or Cursor:
 
 ```text
-Install every skill in the `shared/` directory of https://github.com/arup-kumar-maiti/skills for this client.
+Install every skill in `shared/` from https://github.com/arup-kumar-maiti/skills for this client.
 
-Download one source revision. Discover skills from immediate directories containing `SKILL.md`; do not treat `.policies` as a skill or hardcode skill names. If one skill is requested, select only that skill.
+Verify one complete source revision. Discover immediate `shared/` directories containing `SKILL.md`, excluding `.policies`; never hardcode names. For a named request, select only that skill. Stop before changes if source or discovery is incomplete.
 
-Use the client's normal user-level skill location when available; otherwise use its normal project location. Copy selected skills unchanged. Install `shared/.policies` unchanged beside the skill directories whenever selected skills reference it, so their relative links work. Before replacing a policy, if an unselected installed skill references it, preserve the policy and stop unless the new policy is identical or compatibility is established; report any conflict.
+Use the client's normal user-level skill root, or its normal project-level skill root if unavailable, and its command root if needed. Stop if scope is ambiguous. Stay within these roots without following symlinks, including markers.
 
-Before making changes, check all selected skills and required policies for conflicts. Install a target if absent; refresh it only if its `.agent-skills-origin` contains `https://github.com/arup-kumar-maiti/skills`. Otherwise preserve it and report a conflict. If a required policy cannot be installed or refreshed safely, do not install or refresh skills that depend on it. Do not replace a policy while any dependent skill would be left incompatible.
+Check targets, policies and same-name wrappers first. Install absent targets. Refresh directories only when their regular `.agent-skills-origin` equals `https://github.com/arup-kumar-maiti/skills` apart from trailing whitespace. A wrapper must contain the exact comment `<!-- agent-skills-origin: https://github.com/arup-kumar-maiti/skills -->`. Preserve and report foreign, unmarked, symlinked or ambiguous targets.
 
-For a refresh, copy and verify the replacement in a temporary directory outside discovery, then replace the marked target. Preserve existing files if replacement fails. Never copy a skill directory into an existing target directory or leave a nested skill directory.
+Copy skills and required `shared/.policies` unchanged, keeping policies beside skills. Verify policy ownership before replacement and compatibility with remaining dependents. If ownership or compatibility is unknown, preserve the policy. For unselected dependents, require identical or verified compatible policies. Block dependent installs or refreshes if policies cannot be installed safely.
 
-Use the client's normal mechanism to make each installed skill invocable. When a command wrapper is required, mark it with `<!-- agent-skills-origin: https://github.com/arup-kumar-maiti/skills -->`; preserve and report unmarked same-name wrappers.
+Stage and verify replacements outside discovery before swapping. Preserve existing files on failure; never nest skills. Use native invocation, creating or replacing required wrappers only with the exact ownership comment above.
 
-Clean up temporary files and report installed, refreshed, and skipped skills.
+Clean up temporary files and report installed, refreshed, skipped and conflicting items.
 ```
 
-To install one skill, replace “every skill” with its directory name, such as `repo-standards`.
+For one skill, replace “every skill” with its directory name.
 
-If using another installer, also copy `shared/.policies` beside the installed skill directories. The repository lifecycle policy is required by `repo-standards`, `create-commit`, and `create-pull-request`.
+If using another installer, copy `shared/.policies` unchanged beside the installed skill directories when their relative links require it.
 
 ## Use
 
@@ -34,6 +34,24 @@ Invoke a skill by name:
 - Codex: `$repo-standards`
 - Cursor: `/repo-standards`
 
+## Upgrade
+
+Paste this into Claude Code, Codex, or Cursor:
+
+```text
+Upgrade every skill from https://github.com/arup-kumar-maiti/skills for this client.
+
+Verify one complete source revision. Read Install and Uninstall in that revision's README.md; stop if either cannot be verified. Follow Install's discovery rule for the complete source and installed skill inventories: immediate directories containing `SKILL.md`, excluding `.policies`. Identify the client's exact roots. Apply both prompts' scope, ownership and no-symlink safeguards. Stop before changes if either inventory is incomplete or scope is ambiguous or unverified.
+
+Use Install from that revision for selected skills, policies and wrappers. Verify every selected installation, policy and wrapper before retiring anything. On conflict, failure or incomplete verification, report it and retire nothing.
+
+For a full upgrade only, use Uninstall to retire exact repo-owned skill names absent from the verified inventory and their matching repo-owned wrappers. Never infer renames. For a full upgrade only, remove a repo-owned policy only if provably no remaining skill depends on it. Preserve uncertain items.
+
+Clean up temporary files and report installed, refreshed, retired and conflicting items.
+```
+
+For a named upgrade, replace “every skill” with the directory name. Never retire other skills or remove shared policies.
+
 ## Uninstall
 
 Paste this into Claude Code, Codex, or Cursor:
@@ -41,11 +59,13 @@ Paste this into Claude Code, Codex, or Cursor:
 ```text
 Uninstall every skill from https://github.com/arup-kumar-maiti/skills for this client.
 
-Discover marked skills and command wrappers in the client's skill and command locations; do not hardcode skill names or treat `.policies` as a skill. If one skill is requested, select only that skill and its wrapper.
+Identify the client's exact skill and command roots. Stop if ambiguous. Stay within them without following symlinks, including markers. Exclude `.policies` from skill discovery.
 
-Remove only skill directories whose `.agent-skills-origin` contains `https://github.com/arup-kumar-maiti/skills` and only command wrappers marked `<!-- agent-skills-origin: https://github.com/arup-kumar-maiti/skills -->`. Preserve unrelated files and unmarked wrappers.
+Remove only skills whose regular `.agent-skills-origin` equals the repository URL apart from trailing whitespace, and corresponding wrappers containing the exact comment `<!-- agent-skills-origin: https://github.com/arup-kumar-maiti/skills -->`. Preserve foreign, unmarked, symlinked or ambiguous items.
 
-Remove a marked `.policies` directory only when no remaining installed skill depends on it. If dependencies cannot be determined, preserve it. Preserve unmarked policies and all unrelated skills. Clean up temporary files and report removed and skipped skills.
+For a named request, remove only that skill and its owned wrapper. Leave shared policies and other skills untouched. For a full uninstall, remove `.policies` only with the matching regular origin marker and proof of no remaining dependents. Otherwise preserve it.
+
+Report removed and skipped items.
 ```
 
-To uninstall one skill, replace “every skill” with its directory name, such as `repo-standards`.
+For one skill, replace “every skill” with its directory name.

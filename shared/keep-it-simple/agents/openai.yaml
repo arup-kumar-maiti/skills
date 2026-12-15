@@ -1,0 +1,6 @@
+interface:
+  display_name: "Keep It Simple"
+  short_description: "Keep code and tests simple and necessary"
+  default_prompt: "Use $keep-it-simple to review changed code and tests or audit a named implementation area for needless complexity."
+policy:
+  allow_implicit_invocation: true
